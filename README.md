@@ -11,7 +11,7 @@ It is designed for games run through Steam/Proton that do not support Steam's na
   1. Non-Steam shortcuts (`shortcuts.vdf`) are automatically flagged **No Steam Cloud**.
   2. Local Steam `userdata/*/<appid>/remotecache.vdf` detects active Steam Cloud **100% offline**.
   3. Optional Steam Storefront API lookup (cached locally for 30 days) verifies Steam Cloud support (Category `23`) and resolves cover art/titles for uninstalled prefixes.
-- **Full Prefix Cross-Platform Fidelity**: Streams full `compatdata/<appid>` trees into POSIX PAX `.tar.gz` archives (`follow: false`) with SHA-256 verification. Symlinks (`dosdevices/c: -> ../drive_c`, `z: -> /`), case-sensitive paths, and NTFS-illegal colons stay 100% intact even when hosted on a **macOS M4** or **Windows** Hub.
+- **Full Prefix Cross-Platform Fidelity**: Streams full `compatdata/<appid>` trees into POSIX PAX `.tar.gz` archives (`follow: false`) with SHA-256 verification. Symlinks (`dosdevices/c: -> ../drive_c`, `z: -> /`), case-sensitive paths, and NTFS-illegal colons stay 100% intact even when hosted on a **macOS Tahoe** or **Windows** Hub.
 - **LAN Hub / Agent Architecture**: Run the exact same Node.js app in **Combined**, **Hub Server**, or **Sender Agent** mode with optional mDNS LAN auto-discovery, `X-Hub-Token` pairing security, versioned snapshots, retention pruning, and pre-restore `.pre-restore` safety backups.
 - **On-Demand + Auto-Watch & Scheduled Sync**: Back up selectively on demand, enable debounced Auto-Watch for selected prefixes (waits for a quiet window after game saves finish), or schedule periodic syncs.
 - **Portable Export / Import Packages (`.pcloud.tar`)**: Bundle selected games (latest or full snapshot history) into a single `.pcloud.tar` package with manifest + SHA-256 verification, and import it into any other ProtonCloud instance.
@@ -37,7 +37,7 @@ npm run seed-demo
 
 This creates a realistic mock Steam library at `proton-cloud/.demo-steam/` (with `libraryfolders.vdf`, `appmanifest_*.acf`, `remotecache.vdf`, binary `shortcuts.vdf`, and full `compatdata` prefixes with symlinks). Add that folder via **My Prefixes -> Add Folder** to test scanning, filtering, backup, restore, and package export/import!
 
-## LAN Pairing Guide (e.g., Linux / Steam Deck -> M4 MacBook Pro)
+## LAN Pairing Guide (e.g., Linux / Steam Deck -> MacOS Tahoe)
 
 1. **On your Hub machine (e.g., MacBook Pro / NAS / Windows PC)**:
    - Run `npm start`.
